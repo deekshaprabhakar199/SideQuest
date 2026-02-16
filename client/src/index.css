@@ -5,45 +5,45 @@
 @tailwind utilities;
 
 :root {
-  /* Vibrant, Gamified Palette - Sky Blue / Adventure Theme */
+  /* SideQuest Calm & Focused Theme */
   
-  /* Primary: Adventure Blue */
-  --primary: 199 89% 48%;
-  --primary-foreground: 210 40% 98%;
+  /* Primary: Calm Green (#7C9A92) */
+  --primary: 164 14% 54%;
+  --primary-foreground: 0 0% 100%;
   
-  /* Secondary: XP Gold */
-  --secondary: 45 93% 58%;
-  --secondary-foreground: 222 47% 11%;
+  /* Secondary/Accent: XP Gold (#F4C95D) */
+  --secondary: 43 89% 66%;
+  --secondary-foreground: 0 0% 18%;
   
-  /* Accent: Nature Green */
-  --accent: 142 71% 45%;
-  --accent-foreground: 210 40% 98%;
+  /* Accent: Same as secondary for this theme */
+  --accent: 43 89% 66%;
+  --accent-foreground: 0 0% 18%;
 
   /* Neutral Backgrounds */
-  --background: 210 20% 98%;
-  --foreground: 222 47% 11%;
+  --background: 60 5% 96%; /* #F7F7F5 */
+  --foreground: 0 0% 18%;   /* #2E2E2E */
   
   /* Cards & Surface */
-  --card: 0 0% 100%;
-  --card-foreground: 222 47% 11%;
+  --card: 0 0% 100%;       /* #FFFFFF */
+  --card-foreground: 0 0% 18%;
   --popover: 0 0% 100%;
-  --popover-foreground: 222 47% 11%;
+  --popover-foreground: 0 0% 18%;
   
   /* UI Elements */
-  --muted: 210 40% 96.1%;
-  --muted-foreground: 215.4 16.3% 46.9%;
+  --muted: 0 0% 90%;
+  --muted-foreground: 0 0% 48%; /* #7A7A7A */
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 210 40% 98%;
-  --border: 214.3 31.8% 91.4%;
-  --input: 214.3 31.8% 91.4%;
-  --ring: 199 89% 48%;
+  --border: 0 0% 90%;
+  --input: 0 0% 90%;
+  --ring: 164 14% 54%;
   
   /* Radius */
   --radius: 1rem;
 
   /* Fonts */
-  --font-display: 'Fredoka', sans-serif; /* Playful, rounded */
-  --font-body: 'Outfit', sans-serif;    /* Clean, modern */
+  --font-display: 'Fredoka', sans-serif;
+  --font-body: 'Outfit', sans-serif;
 }
 
 @layer base {
@@ -54,8 +54,8 @@
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-body);
     background-image: 
-      radial-gradient(at 0% 0%, hsla(199, 89%, 48%, 0.1) 0px, transparent 50%),
-      radial-gradient(at 100% 100%, hsla(45, 93%, 58%, 0.1) 0px, transparent 50%);
+      radial-gradient(at 0% 0%, hsla(164, 14%, 54%, 0.05) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, hsla(43, 89%, 66%, 0.05) 0px, transparent 50%);
     background-attachment: fixed;
   }
 
