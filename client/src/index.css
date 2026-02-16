@@ -5,22 +5,22 @@
 @tailwind utilities;
 
 :root {
-  /* Vibrant, Gamified Palette */
+  /* Vibrant, Gamified Palette - Sky Blue / Adventure Theme */
   
-  /* Primary: Magic Violet */
-  --primary: 265 89% 66%;
+  /* Primary: Adventure Blue */
+  --primary: 199 89% 48%;
   --primary-foreground: 210 40% 98%;
   
-  /* Secondary: Gold/XP */
+  /* Secondary: XP Gold */
   --secondary: 45 93% 58%;
   --secondary-foreground: 222 47% 11%;
   
-  /* Accent: Success Emerald */
+  /* Accent: Nature Green */
   --accent: 142 71% 45%;
   --accent-foreground: 210 40% 98%;
 
   /* Neutral Backgrounds */
-  --background: 220 14% 96%;
+  --background: 210 20% 98%;
   --foreground: 222 47% 11%;
   
   /* Cards & Surface */
@@ -36,7 +36,7 @@
   --destructive-foreground: 210 40% 98%;
   --border: 214.3 31.8% 91.4%;
   --input: 214.3 31.8% 91.4%;
-  --ring: 265 89% 66%;
+  --ring: 199 89% 48%;
   
   /* Radius */
   --radius: 1rem;
@@ -54,7 +54,7 @@
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-body);
     background-image: 
-      radial-gradient(at 0% 0%, hsla(265, 89%, 66%, 0.1) 0px, transparent 50%),
+      radial-gradient(at 0% 0%, hsla(199, 89%, 48%, 0.1) 0px, transparent 50%),
       radial-gradient(at 100% 100%, hsla(45, 93%, 58%, 0.1) 0px, transparent 50%);
     background-attachment: fixed;
   }
