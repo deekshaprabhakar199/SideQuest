@@ -3,6 +3,18 @@ import { api, buildUrl } from "@shared/routes";
 import { useToast } from "@/hooks/use-toast";
 import confetti from "canvas-confetti";
 
+async function readErrorMessage(res: Response, fallback: string): Promise<string> {
+  const contentType = res.headers.get("content-type") || "";
+  if (contentType.includes("application/json")) {
+    const body = await res.json().catch(() => null);
+    if (body && typeof body.message === "string") return body.message;
+  } else {
+    const text = await res.text().catch(() => "");
+    if (text) return `${fallback} (non-JSON response)`;
+  }
+  return fallback;
+}
+
 export function useQuests() {
   return useQuery({
     queryKey: [api.quests.list.path],
@@ -38,6 +50,18 @@ export function useQuestHistory() {
   });
 }
 
+export function useUserInsights() {
+  return useQuery({
+    queryKey: [api.user.insights.path],
+    queryFn: async () => {
+      const res = await fetch(api.user.insights.path, { credentials: "include" });
+      if (res.status === 401) return null;
+      if (!res.ok) throw new Error("Failed to fetch insights");
+      return api.user.insights.responses[200].parse(await res.json());
+    },
+  });
+}
+
 export function useCompleteQuest() {
   const queryClient = useQueryClient();
   const { toast } = useToast();
@@ -53,16 +77,23 @@ export function useCompleteQuest() {
       });
 
       if (!res.ok) {
+        const errorBody = await res.json().catch(() => null);
+        const errorMessage =
+          (errorBody && typeof errorBody.message === "string" && errorBody.message) ||
+          "Failed to complete quest";
         if (res.status === 401) throw new Error("Unauthorized");
-        throw new Error("Failed to complete quest");
+        if (res.status === 409) throw new Error(errorMessage);
+        throw new Error(errorMessage);
       }
 
       return api.quests.complete.responses[200].parse(await res.json());
     },
     onSuccess: (data) => {
       // Invalidate queries to refresh UI
+      queryClient.invalidateQueries({ queryKey: [api.quests.list.path] });
       queryClient.invalidateQueries({ queryKey: [api.user.progress.path] });
       queryClient.invalidateQueries({ queryKey: [api.user.history.path] });
+      queryClient.invalidateQueries({ queryKey: [api.user.insights.path] });
 
       // Visual feedback
       if (data.leveledUp) {
@@ -93,6 +124,86 @@ export function useCompleteQuest() {
     onError: (error) => {
       toast({
         title: "Error",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
+}
+
+export function useCreateCustomQuest() {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+
+  return useMutation({
+    mutationFn: async (payload: { title: string; description?: string }) => {
+      const res = await fetch(api.quests.createCustom.path, {
+        method: api.quests.createCustom.method,
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify(payload),
+      });
+
+      if (!res.ok) {
+        const errorBody = await res.json().catch(() => null);
+        const message =
+          (errorBody && typeof errorBody.message === "string" && errorBody.message) ||
+          "Failed to create custom task";
+        throw new Error(message);
+      }
+      return api.quests.createCustom.responses[201].parse(await res.json());
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [api.quests.list.path] });
+      toast({
+        title: "Custom task added",
+        description: "Your daily custom task (10 XP) is ready.",
+        className: "bg-primary text-primary-foreground border-none font-display",
+      });
+    },
+    onError: (error) => {
+      toast({
+        title: "Could not add custom task",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
+}
+
+export function useResetProgress() {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+
+  return useMutation({
+    mutationFn: async () => {
+      const res = await fetch(api.user.reset.path, {
+        method: api.user.reset.method,
+        credentials: "include",
+      });
+      if (!res.ok) {
+        const message = await readErrorMessage(res, "Failed to reset progress");
+        throw new Error(message);
+      }
+      const contentType = res.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        throw new Error("Reset endpoint returned non-JSON response. Please restart dev server.");
+      }
+      return api.user.reset.responses[200].parse(await res.json());
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [api.user.progress.path] });
+      queryClient.invalidateQueries({ queryKey: [api.user.history.path] });
+      queryClient.invalidateQueries({ queryKey: [api.user.insights.path] });
+      toast({
+        title: "Fresh start ready",
+        description: "Your level, XP, streak, and quest history were reset.",
+        className: "bg-primary text-primary-foreground border-none font-display",
+      });
+    },
+    onError: (error) => {
+      toast({
+        title: "Reset failed",
         description: error.message,
         variant: "destructive",
       });

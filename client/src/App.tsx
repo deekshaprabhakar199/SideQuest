@@ -32,10 +32,7 @@ function Router() {
     <Switch>
       <Route path="/" component={() => <ProtectedRoute component={Dashboard} />} />
       <Route path="/auth" component={Landing} />
-      {/* 
-        Add more routes here if needed. 
-        Replit Auth handles /api/login and /api/logout automatically on the backend.
-      */}
+      {/* Add more routes here if needed. */}
       <Route component={NotFound} />
     </Switch>
   );

@@ -1,49 +1,43 @@
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Outfit:wght@300..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  /* SideQuest Calm & Focused Theme */
-  
-  /* Primary: Calm Green (#7C9A92) */
-  --primary: 164 14% 54%;
+  /* Dark green editorial theme with subtle gold accents */
+  --primary: 155 28% 40%;
   --primary-foreground: 0 0% 100%;
-  
-  /* Secondary/Accent: XP Gold (#F4C95D) */
-  --secondary: 43 89% 66%;
-  --secondary-foreground: 0 0% 18%;
-  
-  /* Accent: Same as secondary for this theme */
-  --accent: 43 89% 66%;
-  --accent-foreground: 0 0% 18%;
+  --secondary: 43 58% 62%;
+  --secondary-foreground: 35 35% 16%;
+  --accent: 43 58% 62%;
+  --accent-foreground: 35 35% 16%;
 
-  /* Neutral Backgrounds */
-  --background: 60 5% 96%; /* #F7F7F5 */
-  --foreground: 0 0% 18%;   /* #2E2E2E */
-  
-  /* Cards & Surface */
-  --card: 0 0% 100%;       /* #FFFFFF */
-  --card-foreground: 0 0% 18%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 0 0% 18%;
-  
-  /* UI Elements */
-  --muted: 0 0% 90%;
-  --muted-foreground: 0 0% 48%; /* #7A7A7A */
-  --destructive: 0 84.2% 60.2%;
+  --background: 155 38% 12%;
+  --foreground: 0 0% 95%;
+
+  --card: 154 26% 17%;
+  --card-foreground: 0 0% 95%;
+  --popover: 154 26% 17%;
+  --popover-foreground: 0 0% 95%;
+
+  --muted: 154 18% 24%;
+  --muted-foreground: 0 0% 76%;
+  --destructive: 0 80% 62%;
   --destructive-foreground: 210 40% 98%;
-  --border: 0 0% 90%;
-  --input: 0 0% 90%;
-  --ring: 164 14% 54%;
+  --border: 154 17% 30%;
+  --input: 154 16% 22%;
+  --ring: 43 58% 62%;
   
   /* Radius */
   --radius: 1rem;
 
   /* Fonts */
-  --font-display: 'Fredoka', sans-serif;
-  --font-body: 'Outfit', sans-serif;
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Times New Roman', serif;
+  --font-mono: 'Menlo', monospace;
 }
 
 @layer base {
@@ -53,33 +47,42 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-body);
+    font-weight: 400;
+    letter-spacing: 0.01em;
     background-image: 
-      radial-gradient(at 0% 0%, hsla(164, 14%, 54%, 0.05) 0px, transparent 50%),
-      radial-gradient(at 100% 100%, hsla(43, 89%, 66%, 0.05) 0px, transparent 50%);
+      radial-gradient(at 10% 0%, hsla(155, 28%, 40%, 0.16) 0px, transparent 48%),
+      radial-gradient(at 100% 100%, hsla(43, 58%, 62%, 0.08) 0px, transparent 40%);
     background-attachment: fixed;
+  }
+  ::selection {
+    background: hsl(var(--accent) / 0.35);
+    color: hsl(var(--foreground));
+  }
+  input::placeholder {
+    color: hsl(var(--muted-foreground) / 0.7);
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    @apply font-semibold tracking-tight;
+    @apply font-medium tracking-normal;
   }
 }
 
 /* Custom Animations */
 @keyframes float {
   0% { transform: translateY(0px); }
-  50% { transform: translateY(-5px); }
+  50% { transform: translateY(-3px); }
   100% { transform: translateY(0px); }
 }
 
 .animate-float {
-  animation: float 3s ease-in-out infinite;
+  animation: float 5s ease-in-out infinite;
 }
 
 .glass-card {
-  @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-xl;
+  @apply bg-card/85 backdrop-blur-sm border border-border shadow-md;
 }
 
 .text-gradient {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-purple-600;
+  @apply text-accent;
 }

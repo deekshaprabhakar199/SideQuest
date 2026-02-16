@@ -34,6 +34,21 @@ export const api = {
         }), // Returns updated progress and effects
         404: errorSchemas.notFound,
         401: errorSchemas.unauthorized,
+        409: errorSchemas.validation,
+      },
+    },
+    createCustom: {
+      method: 'POST' as const,
+      path: '/api/quests/custom' as const,
+      body: z.object({
+        title: z.string().min(1).max(80),
+        description: z.string().max(160).optional(),
+      }),
+      responses: {
+        201: z.custom<typeof quests.$inferSelect>(),
+        400: errorSchemas.validation,
+        401: errorSchemas.unauthorized,
+        409: errorSchemas.validation,
       },
     },
   },
@@ -51,6 +66,33 @@ export const api = {
       path: '/api/user/history' as const,
       responses: {
         200: z.array(z.custom<typeof completedQuests.$inferSelect & { quest: typeof quests.$inferSelect }>()),
+        401: errorSchemas.unauthorized,
+      },
+    },
+    insights: {
+      method: 'GET' as const,
+      path: '/api/user/insights' as const,
+      responses: {
+        200: z.object({
+          topQuestsLast10Days: z.array(
+            z.object({
+              questId: z.number(),
+              title: z.string(),
+              count: z.number(),
+            }),
+          ),
+          completedLast10Days: z.number(),
+        }),
+        401: errorSchemas.unauthorized,
+      },
+    },
+    reset: {
+      method: 'POST' as const,
+      path: '/api/user/reset' as const,
+      responses: {
+        200: z.object({
+          message: z.string(),
+        }),
         401: errorSchemas.unauthorized,
       },
     },

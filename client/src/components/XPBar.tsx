@@ -11,26 +11,29 @@ interface XPBarProps {
 }
 
 export function XPBar({ currentXp, nextLevelXp, level, streak, className }: XPBarProps) {
-  // Calculate percentage, max out at 100% to prevent overflow
-  const percentage = Math.min((currentXp / 100) * 100, 100); 
-  // Simplified logic: Assuming levels are every 100 XP for the MVP as per prompt
-  // In a real app, you'd calculate this based on a curve.
+  const levelSize = 100;
+  const effectiveNextLevelXp = Math.max(nextLevelXp, level * levelSize);
+  const currentLevelStartXp = Math.max(0, effectiveNextLevelXp - levelSize);
+  const xpIntoCurrentLevel = Math.max(0, currentXp - currentLevelStartXp);
+  const clampedXpIntoLevel = Math.min(levelSize, xpIntoCurrentLevel);
+  const percentage = Math.min((clampedXpIntoLevel / levelSize) * 100, 100);
+  const remainingXp = Math.max(0, effectiveNextLevelXp - currentXp);
   
   return (
     <div className={cn("w-full space-y-4", className)}>
       <div className="flex items-end justify-between px-1">
         <div className="flex items-center gap-3">
           <div className="relative">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-purple-700 flex items-center justify-center shadow-lg shadow-primary/25 border-2 border-white/20">
+            <div className="w-12 h-12 rounded-xl bg-accent flex items-center justify-center shadow-md shadow-accent/20 border border-foreground/20">
               <Trophy className="w-6 h-6 text-white" />
             </div>
-            <div className="absolute -top-2 -right-2 bg-secondary text-secondary-foreground text-xs font-black px-2 py-0.5 rounded-full border-2 border-background shadow-sm">
+            <div className="absolute -top-2 -right-2 bg-accent text-accent-foreground text-xs font-black px-2 py-0.5 rounded-full border-2 border-background shadow-sm">
               LVL {level}
             </div>
           </div>
           <div>
-            <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Current Level</h2>
-            <p className="font-display text-2xl font-bold text-foreground leading-none">
+            <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-[0.12em]">Current Level</h2>
+            <p className="font-display text-3xl font-medium text-accent leading-none">
               Level {level}
             </p>
           </div>
@@ -38,44 +41,44 @@ export function XPBar({ currentXp, nextLevelXp, level, streak, className }: XPBa
 
         <div className="flex flex-col items-end">
           <div className={cn(
-            "flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-bold border transition-colors duration-300",
+            "flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium border transition-colors duration-300",
             streak > 0 
-              ? "bg-orange-50 text-orange-600 border-orange-200 shadow-sm" 
-              : "bg-slate-50 text-slate-400 border-slate-200"
+              ? "bg-accent/20 text-accent border-accent/45 shadow-sm" 
+              : "bg-muted text-muted-foreground border-border"
           )}>
             <Flame className={cn(
               "w-4 h-4",
-              streak > 0 && "fill-current animate-pulse"
+              streak > 0 && "fill-current"
             )} />
             <span>{streak} Day Streak</span>
           </div>
         </div>
       </div>
 
-      <div className="relative h-6 bg-slate-100 rounded-full overflow-hidden shadow-inner border border-slate-200">
+      <div className="relative h-6 bg-background/60 rounded-full overflow-hidden border border-border">
         {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-30 bg-[length:10px_10px] bg-[linear-gradient(45deg,#000_25%,transparent_25%,transparent_75%,#000_75%,#000),linear-gradient(45deg,#000_25%,transparent_25%,transparent_75%,#000_75%,#000)]" />
+        <div className="absolute inset-0 opacity-10 bg-[length:10px_10px] bg-[linear-gradient(45deg,#fff_25%,transparent_25%,transparent_75%,#fff_75%,#fff),linear-gradient(45deg,#fff_25%,transparent_25%,transparent_75%,#fff_75%,#fff)]" />
         
         {/* Progress Fill */}
         <motion.div 
-          className="absolute top-0 left-0 h-full bg-gradient-to-r from-primary to-purple-500 rounded-full"
+          className="absolute top-0 left-0 h-full bg-accent rounded-full"
           initial={{ width: 0 }}
           animate={{ width: `${percentage}%` }}
           transition={{ type: "spring", stiffness: 50, damping: 15 }}
         >
           {/* Shimmer Effect */}
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent w-full -translate-x-full animate-[shimmer_2s_infinite]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-foreground/20 to-transparent w-full -translate-x-full animate-[shimmer_2.8s_infinite]" />
         </motion.div>
 
         {/* Text Overlay */}
-        <div className="absolute inset-0 flex items-center justify-center text-xs font-bold text-white drop-shadow-md z-10">
-          {currentXp} / {nextLevelXp} XP
+        <div className="absolute inset-0 flex items-center justify-center text-xs font-medium text-white/95 z-10">
+          {clampedXpIntoLevel} / {levelSize} XP
         </div>
       </div>
       
       <p className="text-center text-xs text-muted-foreground">
-        <Star className="w-3 h-3 inline-block mr-1 text-secondary fill-secondary" />
-        Earn {nextLevelXp - currentXp} more XP to reach Level {level + 1}
+        <Star className="w-3 h-3 inline-block mr-1 text-accent fill-accent" />
+        Earn {remainingXp} more XP to reach Level {level + 1}
       </p>
     </div>
   );

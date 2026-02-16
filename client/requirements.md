@@ -5,7 +5,7 @@ canvas-confetti | Celebration effects when completing quests or leveling up
 date-fns | Formatting dates for streak and history display
 
 ## Notes
-Auth is handled via Replit Auth (backend).
+Auth is handled by the backend auth service.
 Frontend checks /api/auth/user (via use-auth hook).
 401 responses should redirect to landing page.
 Quest completion triggers confetti.

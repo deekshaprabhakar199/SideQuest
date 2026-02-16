@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SideQuest favicon">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4d77a" />
+      <stop offset="100%" stop-color="#e1b84a" />
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="url(#gold)" />
+  <text
+    x="32"
+    y="40"
+    text-anchor="middle"
+    font-family="Inter, Arial, sans-serif"
+    font-size="34"
+    font-weight="700"
+    fill="#1f5d49"
+  >
+    S
+  </text>
+</svg>
